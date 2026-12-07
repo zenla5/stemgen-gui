@@ -229,9 +229,9 @@ jobs:
   # MSRV check — verifies the crate still builds on the declared rust-version
   # so dependency upgrades cannot silently raise the MSRV.
   msrv:
-    name: MSRV (1.90.0)
+    name: MSRV (1.92.0)
     runs-on: ubuntu-latest
-    # Generous: a cold 1.90.0 toolchain + cargo check on a queued runner can
+    # Generous: a cold 1.92.0 toolchain + cargo check on a queued runner can
     # exceed 30min when several Dependabot PRs burst at once. A timed-out job
     # flips the whole `check` gate red, so keep headroom.
     timeout-minutes: 60
@@ -242,7 +242,7 @@ jobs:
       - name: Setup Rust backend (frontend + sidecar + system deps + toolchain)
         uses: ./.github/actions/setup-rust-backend
         with:
-          rust-toolchain: 1.90.0
+          rust-toolchain: 1.92.0
 
       - name: Check MSRV build
         run: cd src-tauri && cargo check --workspace
