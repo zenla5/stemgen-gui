@@ -45,7 +45,7 @@
     "@radix-ui/react-tooltip": "^1.4.1",
     "@tauri-apps/api": "^2.12.5",
     "@tauri-apps/plugin-dialog": "^2.8.4",
-    "@tauri-apps/plugin-fs": "^2.7.1",
+    "@tauri-apps/plugin-fs": "^2.8.0",
     "@tauri-apps/plugin-notification": "^2.8.1",
     "@tauri-apps/plugin-os": "^2.4.0",
     "@tauri-apps/plugin-process": "^2.4.0",
@@ -78,7 +78,7 @@
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.12",
     "@types/node": "^26.6.5",
-    "@types/react": "^19.2.18",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@typescript-eslint/eslint-plugin": "^8.72.2",
     "@typescript-eslint/parser": "^8.72.1",
@@ -106,8 +106,10 @@
   "overrides": {
     "deepmerge-ts": "8.0.1",
     "@puppeteer/browsers": "3.2.1",
-    "serialize-javascript": "7.1.0",
+    "serialize-javascript": "7.1.5",
     "js-yaml": "4.3.2",
-    "diff": "8.0.4"
+    "diff": "8.0.4",
+    "minimatch": "11.0.10",
+    "glob": "15.0.2"
   }
 }
