@@ -1,0 +1,57 @@
+name: Verify Actions Policy
+
+# CI-guard that detects drift/removal of the repository Actions policy which
+# allows `pull_request_target` for the dependabot auto-merge workflow
+# (.github/workflows/dependabot-auto-merge.yml).
+#
+# Background: on 2026-12-02 GitHub began enforcing that `pull_request_target`
+# workflows in PUBLIC repositories are refused at startup unless an Actions
+# event policy explicitly allows the event. This repo is public. When that
+# policy is removed or degraded, every dependabot auto-merge run dies with
+# `startup_failure` (zero jobs) and PRs silently stop auto-merging with NO CI
+# signal. This guard surfaces that regression so the outage cannot recur
+# unnoticed.
+#
+# This is a repository-settings change that CI cannot apply, so it runs on a
+# schedule + manual trigger and FAILS when the live policy no longer satisfies
+# the guard. It is intentionally a non-gating scheduled guard (like
+# Verify Branch Protection): it checks a settings change, not code, so it is
+# deliberately NOT added to the `check` job's needs list and never blocks
+# merges.
+#
+# Token: reading Actions policies requires more than the default GITHUB_TOKEN.
+# The workflow uses the BRANCH_PROTECTION_PAT repository secret (PAT with
+# "Administration" scope on the repo). On scheduled runs, if that secret is
+# absent the verify step skips itself (so a missing secret doesn't turn the
+# weekly run red); a manual workflow_dispatch run always attempts the check.
+
+on:
+  schedule: # weekly, Sunday 03:47 UTC (offset from the branch-protection check)
+    - cron: '47 3 * * 0'
+  workflow_dispatch: # manual trigger
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-actions-policy
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Verify Actions Policy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    env:
+      GH_TOKEN: ${{ secrets.BRANCH_PROTECTION_PAT || github.token }}
+      # Whether the admin PAT secret is configured (used by the script to
+      # decide whether a scheduled run can read live policies).
+      BRANCH_PROTECTION_PAT_CONFIGURED: ${{ secrets.BRANCH_PROTECTION_PAT != '' }}
+      GITHUB_EVENT_NAME: ${{ github.event_name }}
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Verify Actions policy allows pull_request_target
+        run: .github/scripts/verify-actions-policy.sh
