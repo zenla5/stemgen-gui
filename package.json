@@ -94,7 +94,7 @@
     "globals": "^17.14.0",
     "happy-dom": "^21.0.4",
     "postcss": "^8.5.30",
-    "prettier": "^3.9.10",
+    "prettier": "^3.10.2",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "selenium-webdriver": "^4.51.0",
     "tailwindcss": "^4.3.5",
