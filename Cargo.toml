@@ -43,7 +43,7 @@ audioadapter-buffers = "5"
 mp4 = "0.14"
 
 # Media metadata
-lofty = "0.25"
+lofty = "0.26"
 
 # Database
 rusqlite = { version = "0.43", features = ["bundled"] }
